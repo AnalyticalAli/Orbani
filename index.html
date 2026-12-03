@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Orb</title>
+<style>
+  :root { --ink:#1b2050; --muted:#6a6f93; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; color:var(--ink); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:linear-gradient(135deg,#f6eefc 0%,#dfe3ff 48%,#c9d6ff 78%,#e9efff 100%) fixed; }
+  main { max-width:1060px; margin:0 auto; padding:32px 20px 48px; display:grid; gap:32px;
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:center; }
+  .stage { display:flex; flex-direction:column; align-items:center; gap:12px; }
+  #hero { width:min(100%,600px); aspect-ratio:1; }
+  .card { background:#fbfbfd; border-radius:34px; padding:34px 22px 18px; text-align:center;
+    box-shadow:0 24px 60px -28px rgba(31,49,162,.35); display:flex; flex-direction:column; align-items:center; }
+  .halo { position:relative; width:100%; height:190px; display:grid; place-items:center; }
+  .chip { position:absolute; background:#f0f0f5; border-radius:999px; padding:5px 12px; font-size:12px; color:#33385f; }
+  .c1{left:2%;top:34px}.c2{right:2%;top:46px}.c3{left:0;bottom:36px}.c4{right:5%;bottom:24px}
+  .hello { margin:20px 0 2px; color:#5163ff; font-size:16px; }
+  h1 { margin:0 0 56px; font-size:19px; font-weight:600; }
+  .composer { width:100%; border:1px solid #e8e8f0; border-radius:18px; padding:14px; text-align:left; color:#9a9db8; font-size:13px; }
+  .sizes { display:flex; gap:28px; align-items:end; justify-content:center; }
+  figure { margin:0; display:flex; flex-direction:column; align-items:center; font-size:12px; color:var(--muted); }
+  .controls { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:18px; justify-content:center; align-items:center; font-size:13px; }
+  .controls label { display:flex; gap:8px; align-items:center; }
+  input[type=range] { accent-color:#5163ff; width:110px; }
+  button { font:inherit; border:0; border-radius:999px; padding:7px 18px; background:#1f31a2; color:#fff; cursor:pointer; }
+  button:focus-visible, input:focus-visible { outline:2px solid #1f31a2; outline-offset:2px; }
+  @media (max-width:820px){ main{grid-template-columns:minmax(0,1fr)} }
+</style>
+</head>
+<body>
+<main>
+  <section class="stage">
+    <div id="hero" role="img" aria-label="Animated AI assistant orb"></div>
+    <div class="sizes">
+      <figure><div id="s150"></div><figcaption>150 px</figcaption></figure>
+      <figure><div id="s80"></div><figcaption>80 px</figcaption></figure>
+    </div>
+  </section>
+  <section class="card" aria-label="Chat interface preview">
+    <div class="halo">
+      <span class="chip c1">Create image</span><span class="chip c2">Draft an email</span>
+      <span class="chip c3">Debug code</span><span class="chip c4">Get ideas</span>
+      <div id="chat"></div>
+    </div>
+    <p class="hello">Good evening</p>
+    <h1>What can I help you with?</h1>
+    <div class="composer">Ask me anything…</div>
+  </section>
+  <div class="controls">
+    <button id="toggle" type="button">Pause</button>
+    <label>Speed <input type="range" data-param="speed" min="0.2" max="2.5" step="0.05" value="1"></label>
+    <label>Shape <input type="range" data-param="deform" min="0" max="0.2" step="0.005" value="0.15"></label>
+    <label>Folds <input type="range" data-param="fold" min="0" max="0.08" step="0.002" value="0.036"></label>
+    <label>Colour <input type="range" data-param="colorDepth" min="0.4" max="1.6" step="0.02" value="1"></label>
+    <label>Glow <input type="range" data-param="glow" min="0" max="0.9" step="0.02" value="0.42"></label>
+  </div>
+</main>
+<script type="module" src="/src/demo.js"></script>
+</body>
+</html>
